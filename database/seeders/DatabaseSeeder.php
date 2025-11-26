@@ -1,0 +1,33 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Database\Seeders\RoleSeeder;
+use Database\Seeders\SuperAdminSeeder;
+use Database\Seeders\AdminSeeder;
+use Database\Seeders\MemberSeeder;
+use Database\Seeders\CompanySeeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // User::factory(10)->create();
+
+        $this->call([
+            RoleSeeder::class,
+            SuperAdminSeeder::class,
+            AdminSeeder::class,
+            MemberSeeder::class,
+            CompanySeeder::class,
+        ]);
+    }
+}
